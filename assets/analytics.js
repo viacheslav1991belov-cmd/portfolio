@@ -1,0 +1,58 @@
+/* Optional consent-gated Yandex Metrica. No script or queue before affirmative consent. */
+(function(){
+'use strict';
+const cfg=document.currentScript.dataset;
+const id=Number(cfg.counterId),demo=cfg.mode==='demo',webvisor=cfg.webvisor==='true';
+const version=String(cfg.consentVersion||'');
+const production=cfg.mode==='production'&&Number.isSafeInteger(id)&&id>0&&version&&location.protocol==='https:'&&location.hostname===cfg.domain;
+if(!demo&&!production)return;
+const key='portfolio.analytics.'+version;
+const goals=new Set(['case_view','pdf_download','resume_click','contact_open','telegram_click','email_click','phone_click']);
+const panel=document.getElementById('analytics-consent'),settings=document.getElementById('analytics-settings'),accept=document.getElementById('analytics-accept'),reject=document.getElementById('analytics-reject'),close=document.getElementById('analytics-close'),status=document.getElementById('analytics-status');
+if(!panel||!settings||!accept||!reject||!close||!status)return;
+let choice=null,active=false,loading=null,seenCase=false,fromSettings=false;
+function read(){try{const v=JSON.parse(localStorage.getItem(key));if(v&&['allow','deny'].includes(v.choice))return v.choice}catch(e){}return null}
+function store(v){try{localStorage.setItem(key,JSON.stringify({choice:v,version:version,at:new Date().toISOString()}));return true}catch(e){return false}}
+function hide(){panel.hidden=true;settings.setAttribute('aria-expanded','false');if(fromSettings)settings.focus()}
+function show(bySettings){fromSettings=bySettings;panel.hidden=false;settings.setAttribute('aria-expanded','true');status.textContent=demo?'Только демонстрация — без передачи данных.':choice==='allow'?'Сейчас аналитика разрешена.':choice==='deny'?'Сейчас аналитика отключена.':'Выбор не сделан — аналитика отключена.';if(bySettings)accept.focus()}
+function stop(){
+if(production)window['disableYaCounter'+id]=true;
+const had=active;active=false;
+if(loading){loading.remove();loading=null}
+if(production&&had&&typeof window.ym==='function'){
+try{if(Array.isArray(window.ym.a)){window.ym.a.length=0}else{window.ym(id,'destruct')}}catch(e){}
+}
+}
+function safePage(){
+const u=new URL(location.origin+location.pathname);
+const actual=new URL(location.href);
+const allowed={utm_source:['hh','telegram','email','portfolio','linkedin','direct'],utm_medium:['application','profile','social','email','referral','organic'],utm_campaign:['portfolio','job_search']};
+for(const [k,v] of Object.entries(allowed)){const value=actual.searchParams.get(k);if(v.includes(value))u.searchParams.set(k,value)}
+return u.href
+}
+function safeReferer(){try{return document.referrer?new URL(document.referrer).origin:''}catch(e){return ''}}
+function emit(goal){if(!production||choice!=='allow'||!active||!goals.has(goal)||typeof window.ym!=='function')return;if(goal==='case_view'){if(seenCase)return;seenCase=true}window.ym(id,'reachGoal',goal)}
+function start(){
+if(!production||choice!=='allow'||active)return;
+window['disableYaCounter'+id]=false;
+active=true;
+window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=1*new Date();
+window.ym(id,'init',{clickmap:false,trackLinks:false,webvisor:webvisor,defer:true,accurateTrackBounce:false,disableYtm:true,ecommerce:false,trackHash:false,childIframe:false,sendTitle:false});
+window.ym(id,'hit',safePage(),{referer:safeReferer(),title:document.title});
+if(document.documentElement.dataset.pageId.startsWith('case-'))emit('case_view');
+loading=document.createElement('script');loading.async=true;loading.src='https://mc.yandex.ru/metrika/tag.js';loading.referrerPolicy='strict-origin-when-cross-origin';loading.onerror=function(){active=false;loading=null};document.head.appendChild(loading)
+}
+function decide(v){
+const wasActive=active;choice=v;const persisted=demo?true:store(v);
+if(v==='allow'){start();hide();return}
+stop();hide();
+if(wasActive&&persisted&&production)location.reload()
+}
+settings.hidden=false;settings.setAttribute('aria-expanded','false');
+choice=demo?null:read();if(production)window['disableYaCounter'+id]=choice!=='allow';
+settings.addEventListener('click',()=>show(true));accept.addEventListener('click',()=>decide('allow'));reject.addEventListener('click',()=>decide('deny'));close.addEventListener('click',hide);
+panel.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+window.addEventListener('portfolio:interaction',e=>{if(e.detail&&typeof e.detail.event==='string')emit(e.detail.event)});
+window.addEventListener('storage',e=>{if(!production||e.key!==key)return;const next=read();if(next!=='allow'&&active){choice=next;stop();location.reload()}else{choice=next;if(next==='allow')start()}});
+if(choice==='allow')start();else if(choice===null)show(false);
+})();
