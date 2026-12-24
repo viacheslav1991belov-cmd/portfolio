@@ -26,7 +26,7 @@ try{if(Array.isArray(window.ym.a)){window.ym.a.length=0}else{window.ym(id,'destr
 function safePage(){
 const u=new URL(location.origin+location.pathname);
 const actual=new URL(location.href);
-const allowed={utm_source:['hh','telegram','email','portfolio','linkedin','direct'],utm_medium:['application','profile','social','email','referral','organic'],utm_campaign:['portfolio','job_search']};
+const allowed={utm_source:['hh','telegram','email','portfolio','linkedin','direct','chatgpt.com','perplexity.ai','gemini.google.com','claude.ai','copilot.microsoft.com'],utm_medium:['application','profile','social','email','referral','organic'],utm_campaign:['portfolio','job_search']};
 for(const [k,v] of Object.entries(allowed)){const value=actual.searchParams.get(k);if(v.includes(value))u.searchParams.set(k,value)}
 return u.href
 }
