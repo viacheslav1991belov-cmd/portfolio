@@ -54,5 +54,5 @@ settings.addEventListener('click',()=>show(true));accept.addEventListener('click
 panel.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 window.addEventListener('portfolio:interaction',e=>{if(e.detail&&typeof e.detail.event==='string')emit(e.detail.event)});
 window.addEventListener('storage',e=>{if(!production||e.key!==key)return;const next=read();if(next!=='allow'&&active){choice=next;stop();location.reload()}else{choice=next;if(next==='allow')start()}});
-if(choice==='allow')start();else if(choice===null)show(false);
+if(choice==='allow')start();
 })();
