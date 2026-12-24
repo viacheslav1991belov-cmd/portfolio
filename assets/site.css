@@ -273,3 +273,70 @@ dialog.contact-dialog::backdrop{background:rgba(23,23,26,.42);backdrop-filter:bl
 .error-page .error-code{font-family:Onest,sans-serif;font-weight:800;font-size:clamp(60px,12vw,125px);color:var(--acc);line-height:1;margin:0 0 18px}
 .error-page .error-copy{font-size:clamp(18px,2vw,24px);max-width:650px;color:var(--fg2)}
 .error-page .error-links{line-height:2;margin:30px 0 48px;padding-left:22px}
+
+/* Expanded case pages: readable subheads, accessible captions and long contents. */
+.story-section h3{margin:28px 0 12px;font-size:clamp(21px,2.1vw,27px);line-height:1.28;letter-spacing:-.02em;color:var(--fg)}
+.story-section ol{padding-left:22px;margin:14px 0}
+.story-section table caption{padding:12px 14px;text-align:left;font-weight:600;line-height:1.4;color:var(--fg)}
+@media(min-width:901px){.story-nav{max-height:calc(100vh - 106px);overflow-y:auto;overscroll-behavior:contain}}
+/* Карточки: результат, контекст, управленческое решение */
+.kpi .case-decision{font-size:15px;line-height:1.45;color:var(--fg2);margin:2px 0 12px}.kpi .detail{margin-bottom:4px}.kpi .more-link{margin-top:auto}.kpi{scroll-margin-top:80px}
+@media(max-width:760px){.kpi .case-decision{font-size:16px;margin-bottom:8px}.kpi .more-link{margin-top:4px}}
+
+/* Краткий управленческий обзор кейса */
+.case-brief{margin:-22px 0 48px;padding:clamp(22px,3vw,34px);border:1px solid var(--line2);border-radius:24px;background:var(--card)}.case-brief h2{margin:0 0 20px;font-size:clamp(25px,3vw,35px);line-height:1.15;letter-spacing:-.03em}.case-brief dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}.case-brief dt{font-weight:700;font-size:16px;margin-bottom:6px;color:var(--fg)}.case-brief dd{margin:0;font-size:16px;line-height:1.5;color:var(--fg2)}.case-metrics .card span{overflow-wrap:anywhere}.hero .hero-slogan{font-size:clamp(39px,4.6vw,67px)}@media(max-width:760px){.case-brief{margin:0 0 28px;border-radius:20px}.case-brief dl{grid-template-columns:1fr;gap:15px}.hero .hero-slogan{font-size:clamp(34px,8.5vw,47px)}}
+
+/* Две самостоятельные мысли на первом экране */
+.hero .hero-points{list-style:none;padding:0;display:grid;gap:12px}.hero-points li{position:relative;padding-left:21px}.hero-points li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--acc)}.hero-intro-line{display:block}@media(max-width:760px){.hero .hero-points{gap:10px}.hero-points li{padding-left:17px}.hero-intro-line{display:inline}}
+
+/* Читаемые сопоставимые множители и одноразовый акцент результата */
+.kpi .n{display:flex;align-items:baseline;gap:.12em;font-size:clamp(43px,4.7vw,72px);line-height:1.04}.kpi .n small{font-size:.39em;margin-left:0;white-space:nowrap;letter-spacing:-.02em}.kpi .n .metric-prefix{font-size:.35em}.kpi .metric-flow{position:relative;display:inline-flex;align-items:baseline;gap:.32em;max-width:100%;font-size:16px;line-height:1.5;color:var(--fg2);white-space:nowrap}.kpi .metric-final{font-family:Onest,sans-serif;font-weight:700;font-size:1.20em;color:var(--fg);letter-spacing:-.02em}.kpi .metric-arrow{font-size:1em;color:var(--mut)}.metric-flow::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0;transform-origin:left;pointer-events:none}.metric-flow.metric-play::after{animation:metric-sweep 1.15s ease-out 1 both}.metric-flow.metric-play .metric-final{animation:metric-emphasis .65s ease-out .65s 1 both}@keyframes metric-sweep{0%{opacity:0;transform:scaleX(0)}30%{opacity:.7}80%{opacity:.5;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}@keyframes metric-emphasis{0%,100%{color:var(--fg)}45%{color:var(--acc)}}@media(min-width:761px) and (max-width:1350px){.kpi .label{min-height:2.7em}}@media(max-width:760px){.kpi .n{font-size:clamp(44px,12vw,61px)}.kpi .metric-flow{font-size:16px}}@media(prefers-reduced-motion:reduce){.metric-flow.metric-play::after,.metric-flow.metric-play .metric-final{animation:none!important}}
+
+/* Мягкий блик по тексту самих цифр, без линии и счётчика */
+.metric-flow::after{display:none!important}.metric-flow.metric-play .metric-final{animation:none}.kpi .metric-start{font:inherit;color:var(--fg2)}.metric-start{--metric-base:var(--fg2)}.metric-arrow{--metric-base:var(--mut)}.metric-final{--metric-base:var(--fg)}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+.metric-flow.metric-play .metric-start,.metric-flow.metric-play .metric-arrow,.metric-flow.metric-play .metric-final {background-image:linear-gradient(90deg,var(--metric-base) 0%,var(--metric-base) 39%,var(--acc) 46%,var(--acc2) 50%,var(--acc) 54%,var(--metric-base) 61%,var(--metric-base) 100%);background-size:260% 100%;background-position:100% center;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:metric-text-shine .7s ease-in-out 1 both}.metric-flow.metric-play .metric-arrow{animation-duration:.42s;animation-delay:.38s}.metric-flow.metric-play .metric-final{animation-duration:.82s;animation-delay:.65s}
+@keyframes metric-text-shine{from{background-position:100% center}to{background-position:0% center}}
+}
+@media(prefers-reduced-motion:reduce){.metric-flow.metric-play .metric-start,.metric-flow.metric-play .metric-arrow,.metric-flow.metric-play .metric-final{animation:none!important;background-image:none;-webkit-text-fill-color:currentColor}}
+
+/* Ровные ряды показателей на десктопе и длительный белый блик */
+@media(min-width:761px){@supports(grid-template-rows:subgrid){.kpis{grid-template-rows:repeat(6,auto);row-gap:9px;align-items:stretch}.kpi{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:9px;min-height:0;align-items:start}.kpi .label{min-height:0}.kpi .detail{margin-bottom:0}.kpi .case-decision{margin:2px 0 12px}.kpi .more-link{margin:0;justify-self:start;align-self:end}}}
+.metric-controls{display:flex;align-items:center;gap:12px}.metric-motion{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--mut);font-size:13px;font-weight:600;cursor:pointer}.metric-motion[hidden]{display:none!important}.metric-motion:focus-visible{outline:2px solid var(--acc);outline-offset:3px}.work-lead .metric-controls{color:inherit}@media(max-width:760px){.work-lead .metric-controls{display:flex}.metric-controls>span{display:none!important}}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+.metric-flow.metric-play .metric-start,.metric-flow.metric-play .metric-arrow,.metric-flow.metric-play .metric-final{--metric-highlight:color-mix(in srgb,var(--metric-base) 76%,white);background-image:linear-gradient(90deg,var(--metric-base) 0%,var(--metric-base) 39%,var(--metric-highlight) 46%,color-mix(in srgb,var(--metric-base) 64%,white) 50%,var(--metric-highlight) 54%,var(--metric-base) 61%,var(--metric-base) 100%);animation:metric-white-glow 7s linear infinite both;animation-delay:0s}.metric-flow.metric-play .metric-arrow{animation:metric-white-glow-quick 7s linear infinite both;animation-delay:.5s}.metric-flow.metric-play .metric-final{animation:metric-white-glow-final 7s linear infinite both;animation-delay:.85s}
+@keyframes metric-white-glow{0%{background-position:100% center}13%{background-position:0% center}100%{background-position:0% center}}@keyframes metric-white-glow-quick{0%{background-position:100% center}8%{background-position:0% center}100%{background-position:0% center}}@keyframes metric-white-glow-final{0%{background-position:100% center}15%{background-position:0% center}100%{background-position:0% center}}
+}
+.motion-paused .metric-flow.metric-play .metric-start,.motion-paused .metric-flow.metric-play .metric-arrow,.motion-paused .metric-flow.metric-play .metric-final{animation:none!important;background-image:none;-webkit-text-fill-color:currentColor}@media(prefers-reduced-motion:reduce){.metric-flow.metric-play .metric-start,.metric-flow.metric-play .metric-arrow,.metric-flow.metric-play .metric-final{animation:none!important;background-image:none;-webkit-text-fill-color:currentColor}.metric-motion{display:none!important}}
+.business p{max-width:920px}
+
+/* Более заметный белый блик и наводка на кнопку */
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+.metric-flow.metric-play .metric-start,.metric-flow.metric-play .metric-arrow,.metric-flow.metric-play .metric-final{background-image:linear-gradient(90deg,var(--metric-base) 0%,var(--metric-base) 39%,color-mix(in srgb,var(--metric-base) 58%,white) 44%,color-mix(in srgb,var(--metric-base) 18%,white) 48%,#fff 50%,color-mix(in srgb,var(--metric-base) 18%,white) 52%,color-mix(in srgb,var(--metric-base) 58%,white) 56%,var(--metric-base) 61%,var(--metric-base) 100%);animation-duration:5s}.metric-flow.metric-play .metric-arrow,.metric-flow.metric-play .metric-final{animation-duration:5s}
+@keyframes metric-white-glow{0%{background-position:100% center}18.2%{background-position:0% center}100%{background-position:0% center}}@keyframes metric-white-glow-quick{0%{background-position:100% center}11.2%{background-position:0% center}100%{background-position:0% center}}@keyframes metric-white-glow-final{0%{background-position:100% center}21%{background-position:0% center}100%{background-position:0% center}}
+}
+.kpi .more-link{transform-origin:left center;transition:transform .28s ease,background .25s,border-color .25s}
+@media (hover:hover) and (min-width:1000px){.kpi:hover .more-link,.kpi:focus-visible .more-link{transform:scale(1.3)}}
+@media (hover:hover) and (min-width:761px) and (max-width:999px){.kpi:hover .more-link,.kpi:focus-visible .more-link{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.kpi:hover .more-link,.kpi:focus-visible .more-link{transform:none}}
+
+/* B2B: две стороны сделки и единый результат для работодателя */
+.business .business-lead{margin:18px 0 32px;max-width:850px;font-size:clamp(18px,1.8vw,22px);color:var(--fg2)}.business-perspectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.business-side{background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:clamp(24px,3vw,36px)}.business-kicker{display:block;color:var(--acc);font-size:15px;font-weight:600;margin-bottom:12px}.business-side h3{margin:0 0 12px;font-size:clamp(23px,2.4vw,32px);line-height:1.13;letter-spacing:-.025em}.business .business-side p{font-size:18px;line-height:1.5;margin:0;color:var(--fg2)}.business-value{margin-top:24px;border-left:3px solid var(--acc);padding:19px 24px;background:var(--bg2);border-radius:0 18px 18px 0}.business-value-label{font-size:18px;font-weight:700;color:var(--fg);margin-bottom:6px}.business .business-value p{font-size:18px;margin:0;max-width:100%;line-height:1.5}.business-value strong{color:var(--fg);font-weight:600}@media(max-width:760px){.business .business-lead{margin:14px 0 22px}.business-perspectives{grid-template-columns:1fr;gap:12px}.business-side{border-radius:20px;padding:22px}.business-value{margin-top:18px;padding:16px 18px}.business .business-side p,.business .business-value p{font-size:16px}}
+
+/* Каталог: приоритет первого кейса через размер, без отдельной плашки */
+.catalog-grid .catalog-featured h2{max-width:100%;font-size:clamp(28px,3.8vw,48px);line-height:1.13}.catalog-grid .catalog-featured .k small{font-size:.42em;letter-spacing:-.025em;vertical-align:baseline}.catalog-grid .catalog-featured .k{white-space:nowrap;line-height:1.1}@media(max-width:700px){.catalog-grid .catalog-featured h2{font-size:28px}.catalog-grid .catalog-featured .k{font-size:clamp(45px,12vw,66px)}}
+
+/* Каталог: тот же эффект наведения, что и у карточек на главной */
+.catalog-grid .card .pill{transform-origin:left center;transition:transform .28s ease,background .25s,box-shadow .25s,color .25s;background:var(--bg2);color:var(--acc)}
+@media(hover:hover){
+  .catalog-grid .card:hover,.catalog-grid .card:focus-within{transform:translateY(-6px);box-shadow:var(--shadowh)}
+  .catalog-grid .card:hover .pill,.catalog-grid .card:focus-within .pill{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--acc)}
+}
+@media(hover:hover) and (min-width:1000px){.catalog-grid .card:hover .pill,.catalog-grid .card:focus-within .pill{transform:scale(1.3)}}
+@media(hover:hover) and (min-width:761px) and (max-width:999px){.catalog-grid .card:hover .pill,.catalog-grid .card:focus-within .pill{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.catalog-grid .card:hover,.catalog-grid .card:focus-within,.catalog-grid .card:hover .pill,.catalog-grid .card:focus-within .pill{transform:none;transition:none}}
+/* Содержание остаётся на широком экране, на телефоне не занимает место. */
+@media(max-width:760px){.case-page .story-nav{display:none}.case-page .story-grid{gap:0}}
+[data-page-id="case-college"] .case-metrics .card strong small{font-size:.46em;letter-spacing:-.02em;white-space:nowrap}
+.case-page .case-end .pill{height:auto;min-height:47px;padding:12px 24px;text-align:center;justify-content:center;line-height:1.3}
+@media(max-width:900px){.case-page .story-grid{grid-template-columns:minmax(0,1fr)}.case-page .story-grid>div{min-width:0}}
