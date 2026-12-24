@@ -13,3 +13,6 @@ document.querySelectorAll('[data-contact]').forEach(x=>x.addEventListener('click
 document.getElementById('dlg-close').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{if(opener)opener.focus()});})();
+
+// Decorative sheen: repeat only while visible, pause control, keep all numbers readable.
+(()=>{const section=document.getElementById('cases'),button=document.getElementById('metric-motion');if(!section||!button||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const flows=section.querySelectorAll('.metric-flow');if(!flows.length)return;button.hidden=false;const observer=new IntersectionObserver(entries=>{for(const entry of entries){entry.target.classList.toggle('metric-play',entry.isIntersecting)}},{threshold:.65});flows.forEach(flow=>observer.observe(flow));button.addEventListener('click',()=>{const paused=section.classList.toggle('motion-paused');button.textContent=paused?'▶':'Ⅱ';button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',paused?'Возобновить анимацию':'Приостановить анимацию');button.title=button.getAttribute('aria-label')})})();
