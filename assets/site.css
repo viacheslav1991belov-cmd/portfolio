@@ -340,3 +340,26 @@ dialog.contact-dialog::backdrop{background:rgba(23,23,26,.42);backdrop-filter:bl
 [data-page-id="case-college"] .case-metrics .card strong small{font-size:.46em;letter-spacing:-.02em;white-space:nowrap}
 .case-page .case-end .pill{height:auto;min-height:47px;padding:12px 24px;text-align:center;justify-content:center;line-height:1.3}
 @media(max-width:900px){.case-page .story-grid{grid-template-columns:minmax(0,1fr)}.case-page .story-grid>div{min-width:0}}
+
+/* Мобильные таблицы кейсов: компактные суммы и читаемые карточки. */
+@media(max-width:760px){
+  .case-page .table-wrap table{min-width:0;max-width:100%;font-size:15px;line-height:1.45}
+  .case-page .table-wrap th,.case-page .table-wrap td{padding:10px 12px;overflow-wrap:break-word}
+  [data-page-id="case-college"] .case-page table.mobile-summary td:last-child{text-align:right;white-space:nowrap}
+  [data-page-id="case-college"] .case-page table.mobile-summary thead th:last-child{text-align:right}
+  .case-page table.mobile-summary{table-layout:auto}
+  .case-page table.mobile-summary td:first-child,.case-page table.mobile-summary th:first-child{overflow-wrap:anywhere}
+  .case-page table.mobile-summary tbody tr:last-child>*{border-bottom:0}
+  .case-page table.mobile-stack,.case-page table.mobile-stack tbody{display:block;width:100%}
+  .case-page table.mobile-stack caption{display:block;background:var(--card);border-bottom:1px solid var(--line2);padding:12px}
+  .case-page table.mobile-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .case-page table.mobile-stack tbody tr{display:block;padding:0 12px 12px;border-bottom:1px solid var(--line2)}
+  .case-page table.mobile-stack tbody tr:last-child{border-bottom:0}
+  .case-page table.mobile-stack tbody tr>*{display:block;border:0;padding:5px 0;min-width:0;overflow-wrap:anywhere}
+  .case-page table.mobile-stack tbody tr>:first-child{font-weight:700;color:var(--fg);padding:12px 0 7px;margin-bottom:3px;border-bottom:1px solid var(--line2)}
+  .case-page table.mobile-stack tbody tr>td[data-mobile-label]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:12px;text-align:right}
+  .case-page table.mobile-stack td[data-mobile-label]::before{content:attr(data-mobile-label);text-align:left;color:var(--mut);font-weight:500;font-size:.92em}
+  .case-page table.mobile-stack.mobile-text tbody tr>td[data-mobile-label]{display:block;text-align:left;line-height:1.55}
+  .case-page table.mobile-stack.mobile-text td[data-mobile-label]::before{display:block;margin-bottom:4px}
+  .case-page table.mobile-stack.mobile-text tbody tr>td:not(:first-child){padding-top:7px}
+}
