@@ -1,8 +1,8 @@
-/* Optional consent-gated Yandex Metrica. No script or queue before affirmative consent. */
+/* Basic Yandex Metrica, enabled by default; prior opt-out is respected. */
 (function(){
 'use strict';
 const cfg=document.currentScript.dataset;
-const id=Number(cfg.counterId),demo=cfg.mode==='demo',webvisor=cfg.webvisor==='true';
+const id=Number(cfg.counterId),demo=cfg.mode==='demo',webvisor=false;
 const version=String(cfg.consentVersion||'');
 const production=cfg.mode==='production'&&Number.isSafeInteger(id)&&id>0&&version&&location.protocol==='https:'&&location.hostname===cfg.domain;
 if(!demo&&!production)return;
@@ -17,7 +17,7 @@ let scrollFrame=0,scrollListening=false;
 function read(){try{const v=JSON.parse(localStorage.getItem(key));if(v&&['allow','deny'].includes(v.choice))return v.choice}catch(e){}return null}
 function store(v){try{localStorage.setItem(key,JSON.stringify({choice:v,version:version,at:new Date().toISOString()}));return true}catch(e){return false}}
 function hide(){panel.hidden=true;settings.setAttribute('aria-expanded','false');if(fromSettings)settings.focus()}
-function show(bySettings){fromSettings=bySettings;panel.hidden=false;settings.setAttribute('aria-expanded','true');status.textContent=demo?'Только демонстрация — без передачи данных.':choice==='allow'?'Сейчас аналитика разрешена.':choice==='deny'?'Сейчас аналитика отключена.':'Выбор не сделан — аналитика отключена.';if(bySettings)accept.focus()}
+function show(bySettings){fromSettings=bySettings;panel.hidden=false;settings.setAttribute('aria-expanded','true');status.textContent=demo?'Только демонстрация — без передачи данных.':choice==='allow'?'Сейчас аналитика разрешена.':choice==='deny'?'Сейчас аналитика отключена.':'Сейчас аналитика включена по умолчанию.';if(bySettings)accept.focus()}
 function checkArticleScroll(){
 scrollFrame=0;
 if(!production||choice!=='allow'||!active||!articlePage)return;
@@ -43,7 +43,7 @@ try{if(Array.isArray(window.ym.a)){window.ym.a.length=0}else{window.ym(id,'destr
 function safePage(){
 const u=new URL(location.origin+location.pathname);
 const actual=new URL(location.href);
-const allowed={utm_source:['hh','telegram','email','portfolio','linkedin','direct','chatgpt.com','perplexity.ai','gemini.google.com','claude.ai','copilot.microsoft.com'],utm_medium:['application','profile','social','email','referral','organic'],utm_campaign:['portfolio','job_search']};
+const allowed={utm_source:['hh','telegram','email','portfolio','linkedin','direct','chatgpt.com','perplexity.ai','gemini.google.com','claude.ai','copilot.microsoft.com','tenchat','max','instagram','vc_ru'],utm_medium:['application','profile','social','email','referral','organic','stories'],utm_campaign:['portfolio','job_search','ai_workflow']};
 for(const [k,v] of Object.entries(allowed)){const value=actual.searchParams.get(k);if(v.includes(value))u.searchParams.set(k,value)}
 return u.href
 }
@@ -66,10 +66,14 @@ stop();hide();
 if(wasActive&&persisted&&production)location.reload()
 }
 settings.hidden=false;settings.setAttribute('aria-expanded','false');
-choice=demo?null:read();if(production)window['disableYaCounter'+id]=choice!=='allow';
+const heading=panel.querySelector('#analytics-heading'),intro=panel.querySelector('p');
+if(heading)heading.textContent='Настройки аналитики';
+if(intro){const link=intro.querySelector('a');intro.textContent='Яндекс Метрика помогает оценивать посещаемость, источники переходов и интерес к материалам сайта. Запись визитов Вебвизором отключена. Вы можете отключить статистику.';if(link)intro.appendChild(link);}
+accept.textContent='Включить аналитику';reject.textContent='Отключить аналитику';
+choice=demo?null:(read()||'allow');if(production)window['disableYaCounter'+id]=choice!=='allow';
 settings.addEventListener('click',()=>show(true));accept.addEventListener('click',()=>decide('allow'));reject.addEventListener('click',()=>decide('deny'));close.addEventListener('click',hide);
 panel.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 window.addEventListener('portfolio:interaction',e=>{if(e.detail&&typeof e.detail.event==='string')emit(e.detail.event)});
-window.addEventListener('storage',e=>{if(!production||e.key!==key)return;const next=read();if(next!=='allow'&&active){choice=next;stop();location.reload()}else{choice=next;if(next==='allow')start()}});
+window.addEventListener('storage',e=>{if(!production||e.key!==key)return;const next=read()||'allow';if(next!=='allow'&&active){choice=next;stop();location.reload()}else{choice=next;if(next==='allow')start()}});
 if(choice==='allow')start();
 })();
