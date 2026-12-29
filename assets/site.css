@@ -373,3 +373,22 @@ dialog.contact-dialog::backdrop{background:rgba(23,23,26,.42);backdrop-filter:bl
   nav[aria-label="Основная навигация"] #tt{width:36px;height:36px;margin:0}
   #cases,#contact{scroll-margin-top:115px}
 }
+
+/* One article preview: a practical complement to the established marketing cases. */
+.article-promo{padding:0 0 70px;background:var(--bg2)}
+.article-promo-card{padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(20px,3.8vw,48px);border:1px solid var(--line2)}
+.article-promo-cover{display:block;min-width:0;border-radius:17px;overflow:hidden;border:1px solid var(--line2)}
+.article-promo-cover img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+.article-promo-content{min-width:0}
+.article-promo-label{color:var(--acc);font-size:13px;font-weight:650;letter-spacing:.045em}
+.article-promo-content h2{color:var(--fg);font-size:clamp(27px,3vw,42px);line-height:1.13;margin:6px 0 12px;letter-spacing:-.03em}
+.article-promo-content p{color:var(--fg2);font-size:clamp(15px,1.4vw,18px);line-height:1.55;margin:0 0 20px}
+.article-promo-metrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:10px;border-top:1px solid var(--line2);padding:17px 0 20px}
+.article-promo-metrics>div{min-width:0}
+.article-promo-metrics strong{display:block;font-family:"Onest",sans-serif;font-size:clamp(23px,2.4vw,34px);line-height:1.1;color:var(--acc);letter-spacing:-.035em;font-weight:800;white-space:nowrap}
+.article-promo-metrics small{display:block;font-size:.52em;font-weight:650;line-height:1.2;letter-spacing:0;margin-top:3px;white-space:normal}
+.article-promo-metrics span{display:block;font-size:12px;line-height:1.35;color:var(--mut);margin-top:5px}
+.article-promo-button{height:auto;min-height:44px;padding:10px 20px;font-size:16px;gap:10px}
+@media(max-width:900px){.article-promo-card{grid-template-columns:1fr;gap:18px}.article-promo-cover{max-width:680px}.article-promo-content h2{font-size:clamp(28px,5vw,39px)}}
+@media(max-width:760px){.article-promo{padding-bottom:42px}.article-promo-card{padding:18px;border-radius:24px}.article-promo-cover{border-radius:12px}.article-promo-content p{font-size:16px}.article-promo-metrics{gap:7px}.article-promo-metrics strong{font-size:clamp(20px,5.6vw,29px)}.article-promo-metrics span{font-size:11px}}
+@media(max-width:360px){.article-promo-card{padding:14px}.article-promo-metrics{grid-template-columns:1fr 1fr}.article-promo-metrics>div:last-child{grid-column:1/-1}}
