@@ -363,3 +363,13 @@ dialog.contact-dialog::backdrop{background:rgba(23,23,26,.42);backdrop-filter:bl
   .case-page table.mobile-stack.mobile-text td[data-mobile-label]::before{display:block;margin-bottom:4px}
   .case-page table.mobile-stack.mobile-text tbody tr>td:not(:first-child){padding-top:7px}
 }
+
+/* Keep the expanded site navigation usable on small screens. */
+@media(max-width:760px){
+  nav[aria-label="Основная навигация"]{height:auto;min-height:60px;flex-wrap:wrap;gap:4px;padding-block:9px}
+  nav[aria-label="Основная навигация"] .links{flex:1 1 100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  nav[aria-label="Основная навигация"] .links a.hide-s{display:inline}
+  nav[aria-label="Основная навигация"] .links a{white-space:nowrap;font-size:13px}
+  nav[aria-label="Основная навигация"] #tt{width:36px;height:36px;margin:0}
+  #cases,#contact{scroll-margin-top:115px}
+}
